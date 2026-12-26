@@ -1,6 +1,6 @@
 # Hermes on my devices
 
-A private [Hermes profile distribution](https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions)
+A public [Hermes profile distribution](https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions)
 for the Astra Ultra setup, captured on 12 October 2026. Install the same settings
 on macOS and Linux; authenticate separately on each device.
 
@@ -23,12 +23,8 @@ an installed runtime. The source Mac used Hermes commit
    must work. Use your normal Hermes installer; do not copy this Mac's Python
    environments or launchers. Native Windows is outside this package's support;
    Linux under WSL2 can use the Linux route.
-2. Authenticate GitHub with access to both private repos:
-
-   ```sh
-   gh auth login
-   gh auth setup-git
-   ```
+2. You don't need to sign in to GitHub for this. This repository and the Agent
+   Workbench repository it pins are both public.
 
 3. Sign in to Codex with ChatGPT **on this device**. The existing Workbench bridge
    requires file-backed storage. Set `cli_auth_credentials_store = "file"` in
@@ -45,7 +41,7 @@ an installed runtime. The source Mac used Hermes commit
    hermes --profile astra-ultra
    ```
 
-The setup command checks out the locked private Workbench repository, validates
+The setup command checks out the locked Agent Workbench repository, validates
 the local account binding without refreshing, and enables the native plugin.
 It makes no model request. It preserves existing profiles; if `astra-ultra`
 already exists, install with `--name astra-device` and run the script from that
@@ -114,7 +110,7 @@ checkout after you advance it. A Git bundle can carry the reviewed source by
 USB, but Workbench and the runtime still need installation.
 
 AgentTool's current `love-package/v1` is a public, registry-neutral npm-tarball
-format. A private Python/Hermes distribution does not fit that contract, so this
+format. A Python/Hermes profile distribution installed from Git does not fit that contract, so this
 repository does not publish an AgentTool package or upload private state there.
 AgentTool can later hold an explicitly chosen pointer or encrypted data workflow
 if needed. It is not required to install this setup.
